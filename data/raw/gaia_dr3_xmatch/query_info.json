@@ -1,0 +1,19 @@
+{
+  "service": "https://irsa.ipac.caltech.edu/TAP",
+  "catalog": "gaia_dr3_source at IRSA (Gaia DR3 gaia_source)",
+  "query_adql": "SELECT u.pid, u.pra, u.pdec,\n       g.source_id, g.ra, g.dec,\n       g.phot_g_mean_mag, g.phot_bp_mean_mag, g.phot_rp_mean_mag, g.bp_rp,\n       g.parallax, g.parallax_over_error, g.pmra, g.pmdec, g.ruwe,\n       g.astrometric_excess_noise, g.astrometric_excess_noise_sig,\n       g.classprob_dsc_combmod_quasar, g.classprob_dsc_combmod_galaxy, g.classprob_dsc_combmod_star\nFROM gaia_dr3_source g, TAP_UPLOAD.positions u\nWHERE CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', u.pra, u.pdec, 0.000277778))=1",
+  "match_radius_arcsec": 1.0,
+  "shifts_arcmin": [
+    0.0,
+    1.0,
+    -1.0
+  ],
+  "n_sources": 3342,
+  "n_uploaded_positions": 10026,
+  "n_rows_returned": 2946,
+  "query_started_utc": "2026-11-28T14:32:05+00:00",
+  "query_finished_utc": "2026-11-28T14:32:34+00:00",
+  "pyvo_version": "1.9.1",
+  "note": "ESA Gaia archive was down for maintenance and CDS unreachable at query time; IRSA mirror used.",
+  "position_source": "4LAC-DR3 RA_Counterpart / DEC_Counterpart (table-4LAC-DR3-h.fits)"
+}
