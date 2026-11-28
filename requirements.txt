@@ -1,6 +1,13 @@
-numpy>=1.26
-pandas>=2.1
-matplotlib>=3.8
-astropy>=6.0
-xgboost>=2.0
+# Exact versions used for Phase 0 (Python 3.14.7). See results/phase0/run_manifest.json.
+numpy==2.5.3
+pandas==3.0.6
+scipy==1.18.1
+astropy==8.0.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+matplotlib==3.11.2
+# Notebooks
+ipykernel==7.3.0
+nbformat==5.11.1
+nbconvert==7.17.1
 jupyterlab>=4.0

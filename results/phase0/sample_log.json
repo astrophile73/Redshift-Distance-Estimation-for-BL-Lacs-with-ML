@@ -1,0 +1,20 @@
+{
+  "4lac_rows": 3407,
+  "4fgl_rows": 6659,
+  "4lac_rows_in_classes": 3342,
+  "matched_by_name": 3327,
+  "matched_by_position": 15,
+  "unmatched_dropped": [],
+  "sample_rows": 3342,
+  "known_z": 1749,
+  "unknown_z": 1593,
+  "known_z_by_class": {
+    "bll": 860,
+    "fsrq": 755,
+    "bcu": 134
+  },
+  "unknown_z_by_class": {
+    "bcu": 1074,
+    "bll": 519
+  }
+}

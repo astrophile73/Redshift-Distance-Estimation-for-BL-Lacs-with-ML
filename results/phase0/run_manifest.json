@@ -1,0 +1,85 @@
+{
+  "run_name": "phase0",
+  "timestamp_utc": "2026-11-28T13:58:21+00:00",
+  "git_commit": "c51956d39eefabcf270cccabd3da7151abf995bb+uncommitted-changes",
+  "config_file": "config/phase0.json",
+  "config": {
+    "run_name": "phase0",
+    "description": "Phase 0: corrected 4LAC-DR3 sample and honest re-evaluation of the original XGBoost redshift model (original 23 features, original hyperparameters).",
+    "catalogs": {
+      "lac": "data/raw/table-4LAC-DR3-h.fits",
+      "fgl": "data/raw/gll_psc_v31.fit",
+      "position_match_radius_arcmin": 1.0
+    },
+    "sample": {
+      "classes": [
+        "bll",
+        "fsrq",
+        "bcu"
+      ],
+      "notes": "High-latitude (|b| > 10 deg) 4LAC-DR3 only. A source has a known redshift if Redshift > 0; the catalog uses -inf for unknown."
+    },
+    "features": {
+      "set": "v0_original",
+      "log_floor": 1e-20
+    },
+    "cv": {
+      "n_splits": 5,
+      "n_repeats": 5,
+      "base_seed": 0,
+      "stratify_by": "CLASS"
+    },
+    "xgboost": {
+      "params": {
+        "objective": "reg:squarederror",
+        "max_depth": 5,
+        "eta": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "tree_method": "hist",
+        "nthread": 4
+      },
+      "num_boost_round": 300
+    },
+    "metrics": {
+      "outlier_threshold": 0.15
+    },
+    "outputs": {
+      "sample": "data/interim/sample_4lacdr3.csv",
+      "features_known": "data/processed/features_known_z.csv",
+      "features_unknown": "data/processed/features_unknown_z.csv",
+      "results_dir": "results/phase0",
+      "figures_dir": "figures/phase0",
+      "model": "models/xgb_phase0.json"
+    }
+  },
+  "inputs_sha256": {
+    "lac": "01ea965408db20baa007894b5710466d66bca6fbc794653710d6840d16381306",
+    "fgl": "57b0923893630b8b4a739134927dabc35cc7d751d2ce56554c9c95e0d0cbf951"
+  },
+  "outputs": [
+    "data/interim/sample_4lacdr3.csv",
+    "data/processed/features_known_z.csv",
+    "data/processed/features_unknown_z.csv",
+    "figures/phase0/01_sample.png",
+    "figures/phase0/02_skill_by_class.png",
+    "figures/phase0/03_pred_vs_true.png",
+    "models/xgb_phase0.json",
+    "results/phase0/band_detection_summary.csv",
+    "results/phase0/cv_metrics.csv",
+    "results/phase0/cv_oof_predictions.csv",
+    "results/phase0/feature_importance_gain.csv",
+    "results/phase0/sample_log.json",
+    "results/phase0/target_predictions_unvalidated.csv"
+  ],
+  "software": {
+    "python": "3.14.7",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "astropy": "8.0.1",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.11.2"
+  }
+}

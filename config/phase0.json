@@ -1,0 +1,53 @@
+{
+  "run_name": "phase0",
+  "description": "Phase 0: corrected 4LAC-DR3 sample and honest re-evaluation of the original XGBoost redshift model (original 23 features, original hyperparameters).",
+
+  "catalogs": {
+    "lac": "data/raw/table-4LAC-DR3-h.fits",
+    "fgl": "data/raw/gll_psc_v31.fit",
+    "position_match_radius_arcmin": 1.0
+  },
+
+  "sample": {
+    "classes": ["bll", "fsrq", "bcu"],
+    "notes": "High-latitude (|b| > 10 deg) 4LAC-DR3 only. A source has a known redshift if Redshift > 0; the catalog uses -inf for unknown."
+  },
+
+  "features": {
+    "set": "v0_original",
+    "log_floor": 1e-20
+  },
+
+  "cv": {
+    "n_splits": 5,
+    "n_repeats": 5,
+    "base_seed": 0,
+    "stratify_by": "CLASS"
+  },
+
+  "xgboost": {
+    "params": {
+      "objective": "reg:squarederror",
+      "max_depth": 5,
+      "eta": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "tree_method": "hist",
+      "nthread": 4
+    },
+    "num_boost_round": 300
+  },
+
+  "metrics": {
+    "outlier_threshold": 0.15
+  },
+
+  "outputs": {
+    "sample": "data/interim/sample_4lacdr3.csv",
+    "features_known": "data/processed/features_known_z.csv",
+    "features_unknown": "data/processed/features_unknown_z.csv",
+    "results_dir": "results/phase0",
+    "figures_dir": "figures/phase0",
+    "model": "models/xgb_phase0.json"
+  }
+}
