@@ -107,4 +107,5 @@ Adversarial validation: a classifier separating known-z from unknown-z BL Lacs u
 
 | Date | Change | Reason | Seen results before change? |
 |---|---|---|---|
-| — | — | — | — |
+| 2026-11-28 | **Leakage check (§4) outcome: all four L4 features pass.** | Ajello et al. 2022, Table A1 (verbatim): `nu_syn` is the "synchrotron-peak frequency in the observer frame" and `HE_EPeak` the "Energy in the observer frame of the high-energy SED peak". `nuFnu_syn` and `HE_nuFnuPeak` are observed fluxes. The table has no luminosity or rest-frame columns. The rest-frame quantities with assumed z = 0.38 (BL Lac) and 0.56 (BCU) appear only in the figures of their Sec. 5. `SED_class` is an exact observer-frame partition of `nu_syn` at 10^14 and 10^15 Hz (checked on the FITS table) and stays excluded as redundant. Not a deviation. | No |
+| 2026-11-28 | **Missing-value placeholders identified and encoded as missing plus a flag** (implements §4) | In `table-4LAC-DR3-h.fits`: `Highest_energy` = −inf for 1,286 / 3,407 sources (no ULTRACLEAN_VETO photon above 10 GeV with P > 0.95); `nu_syn` = `nuFnu_syn` = 0 for 777 (no SED fit; matches the blank `SED_class`); `HE_EPeak` = NaN for 518 (spectrum not significantly curved). Phase 0 used none of these columns, so its results are unaffected. Not a deviation. | No |
