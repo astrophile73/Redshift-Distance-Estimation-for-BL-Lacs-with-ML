@@ -1,0 +1,30 @@
+{
+  "matching": {
+    "shaw_rows": 372,
+    "matched": 339,
+    "false_match_rate": 0.0,
+    "n_K": 110,
+    "n_C": 139,
+    "n_K_firm": 25,
+    "n_C_firm": 45
+  },
+  "H8_gate": {
+    "V_true_firm": 0.56,
+    "n_firm": 25,
+    "firm_valid": false,
+    "V_true_host": 0.45454545454545453,
+    "n_host": 110,
+    "host_valid": false,
+    "V_true_best": 0.5272727272727272,
+    "n_best": 110,
+    "primary_limit": null,
+    "power_count": 0,
+    "power_threshold": 30,
+    "underpowered": true
+  },
+  "primary": {
+    "limit": null,
+    "H9": null,
+    "H10": null
+  }
+}

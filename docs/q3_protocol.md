@@ -95,4 +95,5 @@ V_true(L) is the fraction of K sources with z_true < L.
 
 | Date | Change | Reason | Seen results before change? |
 |---|---|---|---|
-| — | — | — | — |
+| 2026-11-29 | **H8 outcome: gate FAILED for both limit types.** In group K (110 BL Lacs), 4LAC-DR3 true z < limit for 14 of 25 firm limits (V = 0.56) and 50 of 110 host limits (V = 0.45). Per §6, Q3 is declared invalid as a test; H9 and H10 are not tested, and all statistics are descriptive. Parsing and matching were checked by hand: separations are below 0.4″ and the values agree with the raw MRT rows. Matching: 339 of 372 Shaw rows matched within 5″, with a false-match rate of 0 at ±1′ shifts. Group counts: n_K = 110 and n_C = 139, against 105 and 138 in the 3″ census, because of the 5″ radius. | Pre-registered rule. | Yes (this is the gate outcome) |
+| 2026-11-29 | **Exploratory diagnostic (not pre-registered).** Where Shaw+13 has a spectroscopic redshift, 4LAC-DR3 agrees within 0.01 for 81 of 88 sources. The conflicts concern redshifts obtained *after* Shaw for previously featureless sources; among violators, the median 4LAC z is 0.30. It cannot be determined here whether Shaw's limits are too high or the later redshifts are unreliable. | Diagnose the gate failure. | Yes |

@@ -1,0 +1,4 @@
+hypothesis,statement,estimate,ci95,p,holm_threshold,outcome
+H8,limits valid on group K (true z),"firm 0.560 (n=25), host 0.455 (n=110)",,,,"firm INVALID, host INVALID; primary limit = None"
+H9,"dV = V_C - V_K,w > 0 (L5)",,,,,not tested (gate failed)
+H10,V_C(L5) < V_C(constant BL Lac mean),,,,,not tested (gate failed)

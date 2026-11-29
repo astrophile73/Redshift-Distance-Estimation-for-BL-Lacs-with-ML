@@ -1,0 +1,28 @@
+{
+  "run_name": "q3",
+  "description": "Q3: ML redshift predictions for featureless BL Lacs vs Shaw+13 spectroscopic lower limits. Implements docs/q3_protocol.md v1.0 plus its deviations log.",
+
+  "q1_config": "config/q1.json",
+
+  "inputs": {
+    "shaw": "data/raw/shaw2013/apj458112t3_mrt.txt",
+    "lac": "data/raw/table-4LAC-DR3-h.fits",
+    "features": "data/processed/q1_features.csv",
+    "q1_oof": "results/q1/cv_oof_predictions.csv.gz",
+    "q2_predictions": "results/q2/predictions.csv.gz",
+    "narendra": "data/raw/narendra2022/apjsac545at3_mrt.txt",
+    "narendra_matched": "results/q2/narendra_matched.csv"
+  },
+
+  "match_radius_arcsec": 5.0,
+  "false_match_shift_arcmin": 1.0,
+  "gate": {"firm_max_violation": 0.05, "host_max_violation": 0.10},
+  "power": {"L_at_least": 0.5, "min_sources_best": 50, "min_sources_firm": 30},
+  "final_models": {"n_seeds": 10},
+  "n_strata": 5,
+  "bootstrap": {"n_boot": 2000, "seed": 777},
+  "alpha": 0.05,
+  "sensitivity": {"host_col": "z22_9", "match_radius_arcsec": 3.0},
+
+  "outputs": {"results_dir": "results/q3", "figures_dir": "figures/q3"}
+}
