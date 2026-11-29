@@ -1,0 +1,100 @@
+{
+  "n_known_z_bll": 860,
+  "categories": {
+    "secure": 535,
+    "tentative": 13,
+    "nonspec": 43,
+    "disagree": 225,
+    "absorber_conflict": 0,
+    "no_ned_z": 44
+  },
+  "category_by_ref_kind": {
+    "1CGH_compilation": {
+      "disagree": 40,
+      "no_ned_z": 0,
+      "nonspec": 16,
+      "secure": 136,
+      "tentative": 0
+    },
+    "none": {
+      "disagree": 0,
+      "no_ned_z": 44,
+      "nonspec": 0,
+      "secure": 0,
+      "tentative": 0
+    },
+    "other": {
+      "disagree": 62,
+      "no_ned_z": 0,
+      "nonspec": 27,
+      "secure": 210,
+      "tentative": 13
+    },
+    "sdss_pipeline": {
+      "disagree": 123,
+      "no_ned_z": 0,
+      "nonspec": 0,
+      "secure": 189,
+      "tentative": 0
+    }
+  },
+  "zflag_counts": {
+    "SLS": 416,
+    "SUN": 286,
+    "PUN": 49,
+    "NONE": 44,
+    "UUN": 19,
+    "PUN?": 18,
+    "SUN?": 15,
+    "UUN?": 5,
+    "SLS?": 3,
+    "S1L": 2,
+    "MUN": 1,
+    "SST": 1,
+    "MUN?": 1
+  },
+  "top_references": {
+    "2016SDSSD.C...0000:": 306,
+    "2025MNRAS.539.1458A": 192,
+    "20096dF...C...0000J": 45,
+    "2019A&A...632A..77C": 20,
+    "2025MNRAS.543..326U": 14,
+    "2024AJ....168...58D": 13,
+    "2023MNRAS.526.6031V": 7,
+    "1991ApJS...76..813S": 7,
+    "2026ApJS..283...69C": 7,
+    "2021AJ....162..177P": 6,
+    "2018ApJS..237...32A": 6,
+    "2024ApJ...964...63S": 6,
+    "2007SDSS6.C...0000:": 6,
+    "2015ApJ...807..178W": 5,
+    "2021A&A...650A.106G": 5
+  },
+  "featureless_bll": {
+    "n": 519,
+    "ned_has_z": 340,
+    "ned_spectroscopic_flag": 179
+  },
+  "q3_control_category_x_violation": {
+    "disagree": {
+      "false": 32,
+      "true": 39
+    },
+    "no_ned_z": {
+      "false": 0,
+      "true": 1
+    },
+    "nonspec": {
+      "false": 3,
+      "true": 5
+    },
+    "secure": {
+      "false": 16,
+      "true": 12
+    },
+    "tentative": {
+      "false": 1,
+      "true": 1
+    }
+  }
+}
