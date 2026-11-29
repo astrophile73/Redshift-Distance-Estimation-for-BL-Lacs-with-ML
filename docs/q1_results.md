@@ -43,4 +43,23 @@ An XGBoost classifier on L5 features separates known-z from unknown-z BL Lacs wi
 2. **Most of the information is not in the gamma rays.** The synchrotron peak adds about 0.05 and Gaia photometry about 0.10, consistent with the host galaxy acting as an approximate standard candle. The best model (L5) explains about 20% of the BL Lac redshift variance.
 3. **The skill is too weak for individual redshifts.** Even at L5, predictions are strongly compressed toward the mean (slope 0.21), and about a third of sources are outliers. The information is suitable for population-level statistics only.
 4. **H2 does not show EBL absorption.** Fluxes above 10 GeV also trace the SED type: high-synchrotron-peaked BL Lacs are hard-spectrum and nearer in the spectroscopic sample. The marginal gain is therefore described as "information above 10 GeV", not as an EBL imprint. An exploratory check follows separately.
-5. **Transfer to featureless BL Lacs is not established.** The features that carry the skill are also those in which featureless BL Lacs differ from spectroscopic ones (AUC 0.68), consistent with the selection caveat stated in the protocol. Q2 tests transfer directly, without using spectroscopic labels.
+5. **Transfer to featureless BL Lacs is not established.** See point 5 below and Section 5.
+
+## 5. Exploratory follow-up (not pre-registered)
+
+*Decided after seeing the H2 result. Not used for the confirmatory decisions above.*
+
+**Question.** Does the information in the bands above 10 GeV survive once the synchrotron peak is known? The same primary setup was used (BL Lac-only, z target), with the same folds, seeds and XGBoost candidate configurations as the main run. The main run's L4 and L5 predictions were reproduced to within 3 × 10⁻¹⁵. Command: `python scripts/run_q1_exploratory.py`. Output: [results/q1_exploratory/](../results/q1_exploratory/he_band_contrasts.csv).
+
+| Model | Contrast | ΔSS | 95% CI | p (two-sided) |
+|---|---|---|---|---|
+| XGBoost | L4 − (L4 without >10 GeV bands) | −0.007 | [−0.022, 0.006] | 0.31 |
+| XGBoost | L5 − (L5 without >10 GeV bands) | 0.002 | [−0.009, 0.012] | 0.69 |
+| Ridge | L4 − (L4 without >10 GeV bands) | −0.001 | [−0.013, 0.012] | 0.92 |
+| Ridge | L5 − (L5 without >10 GeV bands) | −0.009 | [−0.019, 0.001] | 0.12 |
+
+**Reading.** Once the synchrotron peak is included, the >10 GeV bands add nothing (all estimates are within ±0.01 of zero). The marginal H2 gain is therefore consistent with SED-type information that the synchrotron peak also carries, rather than with an independent EBL imprint. At the signal-to-noise of 4FGL-DR3 band fluxes, no EBL-specific redshift information is detected.
+
+## 6. Transfer, restated
+
+Transfer to featureless BL Lacs is not established. The features that carry the skill are also those in which featureless BL Lacs differ from spectroscopic ones (AUC 0.68), consistent with the selection caveat stated in the protocol. Q2 tests transfer directly, without using spectroscopic labels.

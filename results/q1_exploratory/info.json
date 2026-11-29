@@ -1,0 +1,16 @@
+{
+  "status": "EXPLORATORY - not pre-registered",
+  "reproducibility_max_abs_diff_L4_L5": 2.9976021664879227e-15,
+  "n_bll": 860,
+  "software": {
+    "python": "3.14.7",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "astropy": "8.0.1",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.11.2"
+  },
+  "git_commit": "ecc47525a032341f739377aa5e05bc50237d3c8b+uncommitted-changes"
+}
