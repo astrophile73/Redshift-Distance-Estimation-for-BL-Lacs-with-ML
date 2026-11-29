@@ -1,0 +1,90 @@
+{
+  "run_name": "q4",
+  "timestamp_utc": "2026-11-29T13:11:46+00:00",
+  "git_commit": "61baff9deae422d668437d1ff716381cfb938b42+uncommitted-changes",
+  "config_file": "config/q4.json",
+  "config": {
+    "run_name": "q4",
+    "description": "Q4: Q1 within-BL Lac skill on clean redshift labels. Implements docs/q4_protocol.md v1.0.",
+    "q1_config": "config/q1.json",
+    "inputs": {
+      "features": "data/processed/q1_features.csv",
+      "provenance": "results/label_census/known_z_label_provenance.csv",
+      "q1_oof": "results/q1/cv_oof_predictions.csv.gz"
+    },
+    "tiers": {
+      "A": {
+        "label_cat": [
+          "secure"
+        ],
+        "ref_kind": [
+          "other"
+        ]
+      },
+      "B": {
+        "label_cat": [
+          "secure"
+        ],
+        "ref_kind": [
+          "other",
+          "sdss_pipeline"
+        ]
+      },
+      "C": {
+        "label_cat": [
+          "secure"
+        ],
+        "ref_kind": [
+          "other",
+          "sdss_pipeline",
+          "1CGH_compilation"
+        ]
+      }
+    },
+    "primary_tier": "B",
+    "primary": {
+      "setup": "bll_only",
+      "target": "z",
+      "model": "xgb",
+      "subset": "bll"
+    },
+    "bootstrap": {
+      "n_boot": 1000,
+      "seed": 12345
+    },
+    "alpha": 0.05,
+    "outputs": {
+      "results_dir": "results/q4",
+      "figures_dir": "figures/q4"
+    }
+  },
+  "inputs_sha256": {
+    "features": "87e9bec9ca324d77071d4c872c65e50c91bb7e8dc7f5be632cddce64e6b4190e",
+    "provenance": "d307c652e78a33aedcc04e7cac68b650a4910444075dc99017233532829edf0a",
+    "q1_oof": "e9a6d5308f3cfa4018a65de77a722ee487cb29e7d8e65deda60df47b9c9c5733"
+  },
+  "outputs": [
+    "figures/q4/q4_skill_clean_labels.png",
+    "results/q4/cv_oof_predictions.csv.gz",
+    "results/q4/hypothesis_tests.csv",
+    "results/q4/skill_contrasts.csv",
+    "results/q4/skill_scores.csv",
+    "results/q4/tier_counts.json"
+  ],
+  "software": {
+    "python": "3.14.7",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "astropy": "8.0.1",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.11.2"
+  },
+  "runtime_seconds": 612,
+  "tier_counts": {
+    "A": 210,
+    "B": 399,
+    "C": 535
+  }
+}

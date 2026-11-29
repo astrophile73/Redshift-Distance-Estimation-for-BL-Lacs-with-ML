@@ -1,0 +1,4 @@
+hypothesis,contrast,statement,estimate,ci95,p,holm_threshold,supported,q1_estimate,ci_includes_q1
+H11,L5 - L0,SS(L5) > 0,0.19307942805468092,"[0.068, 0.281]",0.004995004995004995,0.025,True,0.201,True
+H12,L5 - L4,Gaia gain > 0,0.17757611557635045,"[0.106, 0.244]",0.000999000999000999,0.016666666666666666,True,0.1,False
+H13,L4 - L3,synchrotron-peak gain > 0,0.020917597206826843,"[-0.044, 0.064]",0.26973026973026976,0.05,False,0.049,True

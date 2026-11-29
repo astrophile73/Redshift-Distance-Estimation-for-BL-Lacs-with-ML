@@ -2,15 +2,16 @@
 
 Many BL Lac objects have featureless optical spectra, so their redshifts cannot be measured spectroscopically. This project asks **how much redshift information is contained in Fermi-LAT gamma-ray catalog data**, and in particular whether a machine-learning model can estimate the redshift of an individual BL Lac.
 
-> **Status: Phase 0, Q1, Q2 and Q3 complete.** Q1, Q2 and Q3 were pre-registered before they were run. The science results of the earlier version have been **withdrawn**; see [Withdrawn results](#withdrawn-results).
+> **Status: Phase 0 and Q1–Q4 complete**, plus a label-quality census. Q1–Q4 were pre-registered before they were run. The science results of the earlier version have been **withdrawn**; see [Withdrawn results](#withdrawn-results).
 
 ## Main findings
 
-1. **The redshift signal within the BL Lac class is weak and comes mostly from outside the gamma-ray band** ([Q1 results](docs/q1_results.md)). Trained on BL Lacs only, gamma-ray catalog features reduce the redshift error by 5% relative to the BL Lac mean (skill score 0.053 [0.026, 0.083]). Adding the synchrotron peak brings this to 0.10, and adding Gaia DR3 photometry to **0.20** [0.16, 0.25]. Even then, predictions are strongly compressed toward the mean (slope 0.21).
+1. **Within the BL Lac class, the only robust redshift information is optical** ([Q1](docs/q1_results.md), [Q4](docs/q4_results.md)). On 399 BL Lacs with corroborated spectroscopic redshifts, the best model (gamma-ray + synchrotron peak + Gaia DR3) reaches a skill score of **0.19** [0.07, 0.28] relative to the BL Lac mean, the same as on all labels. Gaia photometry alone adds **0.18** [0.11, 0.24]. Gamma-ray features alone give **no** skill on clean labels (−0.005 [−0.028, 0.014]); the small gamma-ray skill seen on all labels (0.053) does not survive label cleaning. Predictions remain strongly compressed toward the mean (slope 0.21).
 2. **No EBL signal is detected at catalog quality.** Bands above 10 GeV add nothing once the synchrotron peak is known (exploratory, Q1 §5).
 3. **Featureless BL Lacs differ from spectroscopic ones** in exactly the features that carry the skill (classifier AUC 0.68 [0.65, 0.70]), so the skill measured on spectroscopic BL Lacs need not transfer.
 4. **Gamma-ray horizon limits cannot currently validate ML redshifts** ([Q2 results](docs/q2_results.md)). They constrain z < 0.6 for only about 1% of featureless BL Lacs: 5 of 434 from highest-energy photons, 4 of 164 from photon-level fits. No predictor, ours or published (Narendra+22), violates them, but the test is underpowered by design.
-5. **The redshift labels themselves are in doubt for previously featureless BL Lacs** ([Q3 results](docs/q3_results.md)). Of 110 BL Lacs that had only lower limits in Shaw+13 and now carry a 4LAC-DR3 redshift, 53% have a redshift *below* the Shaw limit (14 of 25 below a firm absorber limit). Either those limits are too high or the later redshifts are unreliable. This needs a label-quality audit before any stronger claim about within-class skill.
+5. **The redshift labels themselves are in doubt for previously featureless BL Lacs** ([Q3 results](docs/q3_results.md)). Of 110 BL Lacs that had only lower limits in Shaw+13 and now carry a 4LAC-DR3 redshift, 53% have a redshift *below* the Shaw limit (14 of 25 below a firm absorber limit). Either those limits are too high or the later redshifts are unreliable. A [NED census](docs/label_census.md) finds that only 62% of BL Lac labels agree with a NED spectroscopic value, and only 24% are corroborated by an independent original reference.
+6. **Why the skill should not transfer to featureless BL Lacs** ([Q4 §4](docs/q4_results.md)). Secure BL Lac redshifts mostly come from host-galaxy features, so for those sources Gaia brightness partly measures a near-standard-candle host. In featureless BL Lacs the jet outshines the host, which removes exactly the information the model relies on.
 
 ## Phase 0 result in one table
 
@@ -33,7 +34,8 @@ The model's overall skill comes from separating nearby BL Lacs from distant FSRQ
 | Q1 | How much redshift information exists *within* the BL Lac class, for gamma-ray, synchrotron-peak and optical features? | Done: [protocol](docs/q1_protocol.md), [results](docs/q1_results.md) |
 | Q2 | Are machine-learning redshifts of featureless BL Lacs consistent with EBL-based redshift limits? | Done: [protocol](docs/q2_protocol.md), [results](docs/q2_results.md) |
 | Q3 | Do ML redshifts of featureless BL Lacs violate spectroscopic *lower* limits (Shaw+13) more often than a matched control? | Done: [protocol](docs/q3_protocol.md), [results](docs/q3_results.md). **The validity gate failed**, so results are descriptive only |
-| Next | Audit the provenance and quality of 4LAC BL Lac redshift labels (see Q3 results §3) | Proposed |
+| Census | Provenance and quality of 4LAC BL Lac redshift labels (NED) | Done: [write-up](docs/label_census.md) |
+| Q4 | Does the Q1 skill survive on clean (corroborated) labels? | Done: [protocol](docs/q4_protocol.md), [results](docs/q4_results.md). Skill and Gaia gain survive; gamma-ray-only skill does not |
 
 Reproduce Q1 and Q2 with `python scripts/run_q1.py --config config/q1.json` (about 40 min on 16 CPUs), then `python scripts/run_q2.py --config config/q2.json`. The Gaia cross-match (`scripts/gaia_xmatch.py`) and the Domínguez+24 table extraction (`scripts/extract_dominguez2024.py`) produce inputs that are already committed under `data/raw/`.
 
