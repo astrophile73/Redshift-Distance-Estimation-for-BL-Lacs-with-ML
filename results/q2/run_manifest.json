@@ -1,0 +1,91 @@
+{
+  "run_name": "q2",
+  "timestamp_utc": "2026-11-29T09:21:35+00:00",
+  "git_commit": "f79889f7d8ac16ff4e17cc30d7851700ab5c554a+uncommitted-changes",
+  "config_file": "config/q2.json",
+  "config": {
+    "run_name": "q2",
+    "description": "Q2: ML redshift predictions for featureless BL Lacs vs gamma-ray horizon limits. Implements docs/q2_protocol.md v1.0 plus its deviations log.",
+    "q1_config": "config/q1.json",
+    "inputs": {
+      "features": "data/processed/q1_features.csv",
+      "sample": "data/interim/sample_4lacdr3.csv",
+      "q1_oof": "results/q1/cv_oof_predictions.csv.gz",
+      "narendra": "data/raw/narendra2022/apjsac545at3_mrt.txt",
+      "dominguez": "data/raw/dominguez2024/table1_parsed.csv",
+      "fgl_catalogs_for_name_lookup": [
+        "data/raw/gll_psc_v31.fit",
+        "data/raw/gll_psc_v35.fit"
+      ]
+    },
+    "limits": {
+      "tau_crit": 3.0,
+      "ebl_model": "saldana-lopez",
+      "sensitivity": {
+        "tau_crit": [
+          2.0,
+          5.0
+        ],
+        "ebl_model": [
+          "dominguez",
+          "finke2022",
+          "gilmore"
+        ],
+        "energy_scale": [
+          0.9
+        ]
+      },
+      "dominguez_ts_min": 4.0,
+      "name_match_radius_arcmin": 1.0
+    },
+    "final_models": {
+      "n_seeds": 10
+    },
+    "n_strata": 5,
+    "bootstrap": {
+      "n_boot": 2000,
+      "seed": 4242
+    },
+    "alpha": 0.05,
+    "power_threshold": {
+      "zmax_below": 0.6,
+      "min_sources": 50
+    },
+    "outputs": {
+      "results_dir": "results/q2",
+      "figures_dir": "figures/q2"
+    }
+  },
+  "inputs_sha256": {
+    "features": "87e9bec9ca324d77071d4c872c65e50c91bb7e8dc7f5be632cddce64e6b4190e",
+    "sample": "22df3bab3de810b3bfe687e98da2191463b75bc8c129b610c87a2cba8ace9f22",
+    "q1_oof": "e9a6d5308f3cfa4018a65de77a722ee487cb29e7d8e65deda60df47b9c9c5733",
+    "narendra": "7c52f7e002f128c2408af1cb6c26e9ff661b4dc997e962c151e651988ca08c65",
+    "dominguez": "14baf633df7d6f29193e33b12a1c43b3aecfe78497e4c7cc8787d1d0d96ce1d8"
+  },
+  "outputs": [
+    "figures/q2/q2_predictions_vs_limits.png",
+    "results/q2/c_primary_violators.csv",
+    "results/q2/dominguez_matched.csv",
+    "results/q2/dominguez_violation_rates.csv",
+    "results/q2/final_model_hyperparameters.csv",
+    "results/q2/hep_limits.csv",
+    "results/q2/hypothesis_tests.csv",
+    "results/q2/narendra_matched.csv",
+    "results/q2/predictions.csv.gz",
+    "results/q2/q2_summary.json",
+    "results/q2/sensitivity.csv",
+    "results/q2/violation_rates_by_stratum_and_sed.csv"
+  ],
+  "software": {
+    "python": "3.14.7",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "astropy": "8.0.1",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.11.2"
+  },
+  "runtime_seconds": 246
+}

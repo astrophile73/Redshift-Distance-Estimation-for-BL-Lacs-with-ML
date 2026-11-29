@@ -1,0 +1,9 @@
+subset,predictor,n,rate,ci95_lo,ci95_hi
+TS>=4,L5-noHEP,94,0.0,0.0,0.0
+TS>=4,L5,94,0.0,0.0,0.0
+TS>=4,Narendra zCor,59,0.0,0.0,0.0
+TS>=4,Narendra zPred,59,0.0,0.0,0.0
+all,L5-noHEP,164,0.0012195121951219512,0.0,0.0036585365853658543
+all,L5,164,0.0,0.0,0.0
+all,Narendra zCor,100,0.0,0.0,0.0
+all,Narendra zPred,100,0.0,0.0,0.0

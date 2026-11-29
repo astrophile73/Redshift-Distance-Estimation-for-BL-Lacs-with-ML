@@ -1,0 +1,89 @@
+{
+  "primary_limits": {
+    "tau_crit": 3.0,
+    "ebl_model": "saldana-lopez"
+  },
+  "H5_V_A": 0.005420054200542005,
+  "n_A": 738,
+  "power": {
+    "count_zmax_below_0.6": 5,
+    "threshold": 50,
+    "underpowered": true,
+    "n_C_with_limit": 434,
+    "n_C_unconstrained": 307
+  },
+  "H6_primary_L5-noHEP": {
+    "V_C": 0.0006912442396313364,
+    "V_B_w": 0.0020675332189870016,
+    "delta_V": -0.0013762889793556652,
+    "ci95_lo": -0.004422461561048879,
+    "ci95_hi": 0.0012122073371486353,
+    "p_one_sided": 0.8495752123938031,
+    "n_B": 738,
+    "n_C": 434,
+    "n_strata": 3,
+    "strata_edges": [
+      2.212,
+      Infinity
+    ],
+    "n_boot_valid": 2000
+  },
+  "H6_secondary_L5": {
+    "V_C": 0.0002304147465437788,
+    "V_B_w": 0.001528176727077349,
+    "delta_V": -0.0012977619805335703,
+    "ci95_lo": -0.003688523652791785,
+    "ci95_hi": 0.00028287629444712114,
+    "p_one_sided": 0.9205397301349325,
+    "n_B": 738,
+    "n_C": 434,
+    "n_strata": 3,
+    "strata_edges": [
+      2.212,
+      Infinity
+    ],
+    "n_boot_valid": 2000
+  },
+  "H7_narendra": {
+    "zCor": {
+      "V_C": 0.0,
+      "V_B_w": 0.002115292646139131,
+      "delta_V": -0.002115292646139131,
+      "ci95_lo": -0.0047992039295392955,
+      "ci95_hi": -0.00017651548850448727,
+      "p_one_sided": 1.0,
+      "n_B": 738,
+      "n_C": 246,
+      "n_strata": 3,
+      "strata_edges": [
+        2.186,
+        Infinity
+      ],
+      "n_boot_valid": 2000
+    },
+    "zPred": {
+      "V_C": 0.0,
+      "V_B_w": 0.002115292646139131,
+      "delta_V": -0.002115292646139131,
+      "ci95_lo": -0.0047992039295392955,
+      "ci95_hi": -0.00017651548850448727,
+      "p_one_sided": 1.0,
+      "n_B": 738,
+      "n_C": 246,
+      "n_strata": 3,
+      "strata_edges": [
+        2.186,
+        Infinity
+      ],
+      "n_boot_valid": 2000
+    }
+  },
+  "narendra_matching": {
+    "rows": 305,
+    "matched_by_name": 273,
+    "matched_by_position": 0,
+    "unmatched": 32,
+    "now_known_z_in_dr3": 0,
+    "featureless_bll_with_limit": 246
+  }
+}

@@ -1,0 +1,4 @@
+hypothesis,statement,estimate,ci95,p,outcome
+H5,V_A <= 0.05 (limits conservative),0.005420054200542005,,,passed
+H6,"dV = V_C - V_B,w > 0 (L5-noHEP)",-0.0013762889793556652,"[-0.0044, 0.0012]",0.8495752123938031,not supported; UNDERPOWERED - no consistency conclusion
+H7,"Narendra+22 zCor: V_C > V_B,w",-0.002115292646139131,"[-0.0048, -0.0002]",1.0,not supported; UNDERPOWERED

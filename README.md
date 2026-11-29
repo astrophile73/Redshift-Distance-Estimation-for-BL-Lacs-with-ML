@@ -2,7 +2,14 @@
 
 Many BL Lac objects have featureless optical spectra, so their redshifts cannot be measured spectroscopically. This project asks **how much redshift information is contained in Fermi-LAT gamma-ray catalog data**, and in particular whether a machine-learning model can estimate the redshift of an individual BL Lac.
 
-> **Status: Phase 0 complete (under review).** The sample has been rebuilt from 4LAC-DR3 and the original model re-evaluated with baselines and per-class metrics. The science results of the earlier version have been **withdrawn**; see [Withdrawn results](#withdrawn-results).
+> **Status: Phase 0, Q1 and Q2 complete.** Q1 and Q2 were pre-registered before they were run. The science results of the earlier version have been **withdrawn**; see [Withdrawn results](#withdrawn-results).
+
+## Main findings
+
+1. **The redshift signal within the BL Lac class is weak and comes mostly from outside the gamma-ray band** ([Q1 results](docs/q1_results.md)). Trained on BL Lacs only, gamma-ray catalog features reduce the redshift error by 5% relative to the BL Lac mean (skill score 0.053 [0.026, 0.083]). Adding the synchrotron peak brings this to 0.10, and adding Gaia DR3 photometry to **0.20** [0.16, 0.25]. Even then, predictions are strongly compressed toward the mean (slope 0.21).
+2. **No EBL signal is detected at catalog quality.** Bands above 10 GeV add nothing once the synchrotron peak is known (exploratory, Q1 §5).
+3. **Featureless BL Lacs differ from spectroscopic ones** in exactly the features that carry the skill (classifier AUC 0.68 [0.65, 0.70]), so the skill measured on spectroscopic BL Lacs need not transfer.
+4. **Gamma-ray horizon limits cannot currently validate ML redshifts** ([Q2 results](docs/q2_results.md)). They constrain z < 0.6 for only about 1% of featureless BL Lacs: 5 of 434 from highest-energy photons, 4 of 164 from photon-level fits. No predictor, ours or published (Narendra+22), violates them, but the test is underpowered by design.
 
 ## Phase 0 result in one table
 
@@ -15,15 +22,18 @@ Cross-validated $R^2$ (5 × repeated 5-fold, stratified by class; mean over repe
 | Linear fit on photon index | 0.26 | −0.30 | −0.03 | 0.16 |
 | **XGBoost, original 23 gamma-ray features** | **0.28** | **−0.19** | −0.02 | 0.04 |
 
-The model's overall skill comes from separating nearby BL Lacs from distant FSRQs, which the source class alone does better. **Within BL Lacs the model has no skill:** its predictions are less accurate than assigning every BL Lac the mean BL Lac redshift. Full metrics: [results/phase0/cv_metrics.csv](results/phase0/cv_metrics.csv).
+The model's overall skill comes from separating nearby BL Lacs from distant FSRQs, which the source class alone does better. **Trained this way, the model has no skill within BL Lacs:** its predictions are less accurate than assigning every BL Lac the mean BL Lac redshift. Q1 shows this comes from training on all classes and treating upper limits as measurements. Trained on BL Lacs only, a small skill appears. Full metrics: [results/phase0/cv_metrics.csv](results/phase0/cv_metrics.csv).
 
 ## Research plan
 
 | Phase | Question | Status |
 |---|---|---|
-| 0 | Correct sample, reproducible pipeline, honest re-evaluation | Done, under review |
-| Q1 | How much redshift information exists *within* each blazar class, for gamma-ray, synchrotron-peak and optical features? | Planned |
-| Q2 | Are machine-learning redshifts of featureless BL Lacs consistent with EBL-based redshift limits? | Planned |
+| 0 | Correct sample, reproducible pipeline, honest re-evaluation | Done |
+| Q1 | How much redshift information exists *within* the BL Lac class, for gamma-ray, synchrotron-peak and optical features? | Done: [protocol](docs/q1_protocol.md), [results](docs/q1_results.md) |
+| Q2 | Are machine-learning redshifts of featureless BL Lacs consistent with EBL-based redshift limits? | Done: [protocol](docs/q2_protocol.md), [results](docs/q2_results.md) |
+| Future | Test ML redshifts against spectroscopic *lower* limits for featureless BL Lacs | Proposed ([Q2 results §5](docs/q2_results.md#5-future-work-not-part-of-this-analysis)) |
+
+Reproduce Q1 and Q2 with `python scripts/run_q1.py --config config/q1.json` (about 40 min on 16 CPUs), then `python scripts/run_q2.py --config config/q2.json`. The Gaia cross-match (`scripts/gaia_xmatch.py`) and the Domínguez+24 table extraction (`scripts/extract_dominguez2024.py`) produce inputs that are already committed under `data/raw/`.
 
 The intended output is one AAS Research Note plus a Zenodo deposit of code and derived tables.
 

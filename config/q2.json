@@ -1,0 +1,38 @@
+{
+  "run_name": "q2",
+  "description": "Q2: ML redshift predictions for featureless BL Lacs vs gamma-ray horizon limits. Implements docs/q2_protocol.md v1.0 plus its deviations log.",
+
+  "q1_config": "config/q1.json",
+
+  "inputs": {
+    "features": "data/processed/q1_features.csv",
+    "sample": "data/interim/sample_4lacdr3.csv",
+    "q1_oof": "results/q1/cv_oof_predictions.csv.gz",
+    "narendra": "data/raw/narendra2022/apjsac545at3_mrt.txt",
+    "dominguez": "data/raw/dominguez2024/table1_parsed.csv",
+    "fgl_catalogs_for_name_lookup": ["data/raw/gll_psc_v31.fit", "data/raw/gll_psc_v35.fit"]
+  },
+
+  "limits": {
+    "tau_crit": 3.0,
+    "ebl_model": "saldana-lopez",
+    "sensitivity": {
+      "tau_crit": [2.0, 5.0],
+      "ebl_model": ["dominguez", "finke2022", "gilmore"],
+      "energy_scale": [0.9]
+    },
+    "dominguez_ts_min": 4.0,
+    "name_match_radius_arcmin": 1.0
+  },
+
+  "final_models": {"n_seeds": 10},
+  "n_strata": 5,
+  "bootstrap": {"n_boot": 2000, "seed": 4242},
+  "alpha": 0.05,
+  "power_threshold": {"zmax_below": 0.6, "min_sources": 50},
+
+  "outputs": {
+    "results_dir": "results/q2",
+    "figures_dir": "figures/q2"
+  }
+}
