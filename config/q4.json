@@ -1,0 +1,20 @@
+{
+  "run_name": "q4",
+  "description": "Q4: Q1 within-BL Lac skill on clean redshift labels. Implements docs/q4_protocol.md v1.0.",
+  "q1_config": "config/q1.json",
+  "inputs": {
+    "features": "data/processed/q1_features.csv",
+    "provenance": "results/label_census/known_z_label_provenance.csv",
+    "q1_oof": "results/q1/cv_oof_predictions.csv.gz"
+  },
+  "tiers": {
+    "A": {"label_cat": ["secure"], "ref_kind": ["other"]},
+    "B": {"label_cat": ["secure"], "ref_kind": ["other", "sdss_pipeline"]},
+    "C": {"label_cat": ["secure"], "ref_kind": ["other", "sdss_pipeline", "1CGH_compilation"]}
+  },
+  "primary_tier": "B",
+  "primary": {"setup": "bll_only", "target": "z", "model": "xgb", "subset": "bll"},
+  "bootstrap": {"n_boot": 1000, "seed": 12345},
+  "alpha": 0.05,
+  "outputs": {"results_dir": "results/q4", "figures_dir": "figures/q4"}
+}

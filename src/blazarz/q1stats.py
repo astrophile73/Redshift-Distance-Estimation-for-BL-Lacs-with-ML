@@ -53,7 +53,7 @@ def bootstrap_tables(oof, n_boot, seed, levels):
     ss = pd.DataFrame(ss_rows)
 
     contrasts = [("L1", None), ("L2", "L1"), ("L3", None), ("L3", "L2"), ("L3", "L3-HE"),
-                 ("L4", "L3"), ("L5", "L4")]
+                 ("L4", "L3"), ("L5", "L4"), ("L5", None)]  # ("L5", None) added for Q4 H11
     point_ss = ss.set_index(["setup", "subset", "target", "model", "level"])["ss"]
     c_rows = []
     for (setup, subset, target, model, level), b in boot_store.items():

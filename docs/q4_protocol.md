@@ -64,4 +64,5 @@ Effect sizes are compared with Q1 (SS(L5) = 0.20, ΔSS Gaia = 0.10, ΔSS synchro
 
 | Date | Change | Reason | Seen results before change? |
 |---|---|---|---|
-| — | — | — | — |
+| 2026-11-29 | **Run paused.** A first full run was started and then stopped on request before completion. No outputs were written or inspected. Q4 will be run later with the committed code (`scripts/run_q4.py`, `config/q4.json`). | Scheduling decision. | No |
+| 2026-11-29 | **Implementation note:** the contrast SS(L5) − L0 was added to `src/blazarz/q1stats.py` (needed for H11). This is additive and leaves the Q1 outputs unchanged. | Implements §4. | No |
