@@ -14,3 +14,6 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+
+# Extracted arXiv source (reproducible from the committed tarball)
+data/raw/dominguez2024/source/

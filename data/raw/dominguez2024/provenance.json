@@ -1,0 +1,10 @@
+{
+  "source_url": "https://arxiv.org/e-print/2307.10083",
+  "reference": "Dominguez et al. 2024, MNRAS 527, 4763 (arXiv:2307.10083v2), Table 1",
+  "retrieved_utc": "2026-11-29T09:09:49+00:00",
+  "extraction": "tar -xzf into source/ (python tarfile, filter='data'); python scripts/extract_dominguez2024.py --src data/raw/dominguez2024/source --out data/raw/dominguez2024/table1_parsed.csv",
+  "files": {
+    "arxiv_2307.10083_source.tar.gz": "db8382084e28af3eac317476556760190ae9a4f3195d621b193048d233236f80",
+    "table1_parsed.csv": "14baf633df7d6f29193e33b12a1c43b3aecfe78497e4c7cc8787d1d0d96ce1d8"
+  }
+}
