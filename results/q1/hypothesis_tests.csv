@@ -1,0 +1,5 @@
+hypothesis,contrast,test,estimate,ci95,ci9875,p,rule,holm_threshold,rejected,supported
+H1,L3 - L0,one-sided: skill > 0,0.05273976944207548,"[0.026, 0.083]","[0.017, 0.090]",0.000999000999000999,supported unless rejected,0.0125,True,False
+H2,L3 - L3-HE,two-sided,0.015737422375885046,"[0.002, 0.030]","[-0.001, 0.034]",0.027972027972027972,supported unless rejected,0.05,True,False
+H3,L4 - L3,one-sided: gain > 0,0.04890438749670056,"[0.021, 0.075]","[0.011, 0.085]",0.001998001998001998,supported if rejected,0.025,True,True
+H4,L5 - L4,one-sided: gain > 0,0.09963432629768498,"[0.068, 0.130]","[0.057, 0.141]",0.000999000999000999,supported if rejected,0.016666666666666666,True,True
