@@ -101,7 +101,7 @@ The earlier version (archived in [archive/withdrawn_v0/](archive/withdrawn_v0/))
 
 ## Data and acknowledgements
 
-This work uses public Fermi-LAT catalogs (4LAC-DR3, 4FGL-DR3); see [data/README.md](data/README.md) for references.
+This work uses public Fermi-LAT catalogs (4LAC-DR3, 4FGL-DR3); see [data/README.md](data/README.md) for references. Also, I have used Claude Code as my coding and writing assistance.
 
 ## License
 
